@@ -1,0 +1,655 @@
+/* ==========================================================================
+   Scene-Specific Layouts & Environmental Backdrops
+   ========================================================================== */
+
+/* Shared Nature Backdrop Layer */
+.scene-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scene-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1100px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   1. WELCOME SCENE
+   ========================================================================== */
+.scene--welcome {
+  background: linear-gradient(180deg, #38BDF8 0%, #7DD3FC 48%, #BBF7D0 72%, #4ADE80 100%);
+  justify-content: center;
+}
+
+.welcome-card {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  width: 100%;
+  max-width: 640px;
+}
+
+.welcome-logo-pill {
+  background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%);
+  border: 5px solid #FFFFFF;
+  border-radius: 36px;
+  padding: 12px 28px;
+  box-shadow: 0 8px 0 #F59E0B, 0 18px 34px rgba(0, 0, 0, 0.18);
+}
+
+.welcome-title-ar {
+  margin: 0;
+  font-size: clamp(1.5rem, 4.2vw, 2.35rem);
+  font-weight: 900;
+  color: #15803D;
+  line-height: 1.25;
+}
+
+.welcome-title-en {
+  margin: 2px 0 0;
+  font-size: clamp(0.85rem, 2vw, 1.05rem);
+  font-weight: 700;
+  color: #0369A1;
+  direction: ltr;
+}
+
+.welcome-hero-row {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.welcome-lulu-wrap {
+  width: clamp(180px, 34vw, 250px);
+  height: clamp(200px, 38vw, 270px);
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.22));
+  cursor: pointer;
+}
+
+.welcome-pet-mini {
+  width: clamp(68px, 13vw, 96px);
+  height: clamp(68px, 13vw, 96px);
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.18));
+}
+
+.btn-start-giant {
+  padding: 18px 54px;
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  min-width: 240px;
+}
+
+.play-triangle {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+}
+
+/* ==========================================================================
+   2. ADVENTURE MAP SCENE
+   ========================================================================== */
+.scene--map {
+  background: linear-gradient(180deg, #60A5FA 0%, #BAE6FD 35%, #86EFAC 55%, #22C55E 100%);
+}
+
+.map-board {
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(150px, 1fr));
+  grid-template-rows: repeat(2, 1fr);
+  gap: 18px;
+  padding: 8px;
+  align-items: center;
+  justify-items: center;
+}
+
+.map-node {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  height: 100%;
+  max-height: 245px;
+  min-height: 155px;
+  border-radius: 34px;
+  border: 6px solid #FFFFFF;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+  overflow: visible;
+}
+
+.map-node::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 10%;
+  right: 10%;
+  height: 30%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+.map-node:hover {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.map-node:active {
+  transform: translateY(5px) scale(0.97);
+}
+
+.map-node--forest {
+  background: linear-gradient(180deg, #4ADE80 0%, #15803D 100%);
+  box-shadow: 0 10px 0 #14532D, 0 18px 28px rgba(0, 0, 0, 0.24);
+}
+.map-node--garden {
+  background: linear-gradient(180deg, #FBBF24 0%, #EA580C 100%);
+  box-shadow: 0 10px 0 #9A3412, 0 18px 28px rgba(0, 0, 0, 0.24);
+}
+.map-node--ocean {
+  background: linear-gradient(180deg, #22D3EE 0%, #0284C7 100%);
+  box-shadow: 0 10px 0 #075985, 0 18px 28px rgba(0, 0, 0, 0.24);
+}
+.map-node--city {
+  background: linear-gradient(180deg, #C084FC 0%, #7E22CE 100%);
+  box-shadow: 0 10px 0 #4C1D95, 0 18px 28px rgba(0, 0, 0, 0.24);
+}
+
+.map-node-art {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-node-art svg {
+  max-height: 125px;
+  width: auto;
+  max-width: 100%;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.2));
+}
+
+.map-node-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding-top: 4px;
+}
+
+.map-stars-row {
+  display: flex;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.88);
+  padding: 4px 12px;
+  border-radius: 999px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.mini-star {
+  width: 24px;
+  height: 24px;
+}
+
+.map-done-badge {
+  position: absolute;
+  top: -12px;
+  right: -10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #4ADE80 0%, #16A34A 100%);
+  border: 4px solid #FFFFFF;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-reward-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 4px;
+}
+
+/* ==========================================================================
+   3. RECYCLING CHALLENGE (Magical Forest)
+   ========================================================================== */
+.scene--recycling {
+  background: linear-gradient(180deg, #86EFAC 0%, #DCFCE7 42%, #4ADE80 76%, #16A34A 100%);
+}
+
+.challenge-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.guide-buddy-badge {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  border: 4px solid #FFFFFF;
+  padding: 6px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.recycle-arena {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.recycle-items-tray {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  min-height: 150px;
+  padding: 16px 22px;
+  background: rgba(255, 253, 245, 0.82);
+  border: 5px solid #FFFFFF;
+  border-radius: 34px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+}
+
+.trash-item-card {
+  position: relative;
+  width: 118px;
+  height: 118px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FEF9C3 100%);
+  border: 4px solid #FDE68A;
+  box-shadow: 0 7px 0 #D97706, 0 12px 20px rgba(0, 0, 0, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  cursor: grab;
+  touch-action: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.trash-item-card svg {
+  width: 82px;
+  height: 82px;
+  pointer-events: none;
+}
+
+.trash-item-card.is-selected {
+  transform: scale(1.12);
+  border-color: #38BDF8;
+  box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.4), 0 10px 22px rgba(0, 0, 0, 0.22);
+}
+
+.trash-item-card.is-dragging {
+  position: fixed;
+  z-index: 65;
+  cursor: grabbing;
+  transform: scale(1.16) rotate(4deg);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.32);
+  pointer-events: none;
+}
+
+.recycle-bins-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(84px, 185px));
+  gap: 14px;
+  width: calc(100% - 110px);
+  max-width: 640px;
+  margin-inline: auto;
+  justify-content: center;
+}
+
+.recycle-bin {
+  position: relative;
+  border-radius: 30px;
+  border: 5px solid #FFFFFF;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+}
+
+.recycle-bin svg {
+  width: clamp(76px, 14vw, 114px);
+  height: clamp(86px, 16vw, 128px);
+  pointer-events: none;
+}
+
+.recycle-bin--plastic {
+  background: linear-gradient(180deg, #60A5FA 0%, #2563EB 100%);
+  box-shadow: 0 10px 0 #1E40AF, 0 16px 26px rgba(0, 0, 0, 0.22);
+}
+
+.recycle-bin--paper {
+  background: linear-gradient(180deg, #FBBF24 0%, #D97706 100%);
+  box-shadow: 0 10px 0 #92400E, 0 16px 26px rgba(0, 0, 0, 0.22);
+}
+
+.recycle-bin--organic {
+  background: linear-gradient(180deg, #4ADE80 0%, #16A34A 100%);
+  box-shadow: 0 10px 0 #14532D, 0 16px 26px rgba(0, 0, 0, 0.22);
+}
+
+.recycle-bin.is-hover {
+  transform: scale(1.09) translateY(-6px);
+  box-shadow: 0 0 0 6px #FEF08A, 0 18px 32px rgba(0, 0, 0, 0.28);
+}
+
+/* ==========================================================================
+   4, 5, 6. CHOICE-BASED VISUAL STAGES (Garden, Ocean, Clean City)
+   ========================================================================== */
+.scene--garden {
+  background: linear-gradient(180deg, #7DD3FC 0%, #E0F2FE 45%, #86EFAC 70%, #22C55E 100%);
+}
+
+.scene--ocean {
+  background: linear-gradient(180deg, #38BDF8 0%, #06B6D4 36%, #0284C7 74%, #0369A1 100%);
+}
+
+.scene--city {
+  background: linear-gradient(180deg, #60A5FA 0%, #BAE6FD 52%, #CBD5E1 78%, #86EFAC 100%);
+}
+
+.stage-showcase {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  flex: 1;
+  min-height: 170px;
+  max-height: 290px;
+  background: rgba(255, 255, 255, 0.36);
+  backdrop-filter: blur(6px);
+  border: 5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 36px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.stage-showcase svg {
+  width: 100%;
+  height: 100%;
+  max-height: 250px;
+}
+
+.choices-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(140px, 280px));
+  gap: 20px;
+  width: 100%;
+  justify-content: center;
+  padding-bottom: 6px;
+}
+
+.choice-card {
+  position: relative;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  border: 6px solid #FFFFFF;
+  border-radius: 34px;
+  padding: 16px;
+  min-height: 158px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 10px 0 #94A3B8, 0 18px 28px rgba(0, 0, 0, 0.2);
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease, border-color 0.2s ease;
+}
+
+.choice-card:hover {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.choice-card:active {
+  transform: translateY(5px) scale(0.97);
+  box-shadow: 0 3px 0 #94A3B8, 0 6px 12px rgba(0, 0, 0, 0.16);
+}
+
+.choice-card svg {
+  width: clamp(92px, 16vw, 134px);
+  height: clamp(92px, 16vw, 134px);
+  pointer-events: none;
+}
+
+.choice-card.is-correct {
+  background: linear-gradient(180deg, #DCFCE7 0%, #86EFAC 100%);
+  border-color: #22C55E;
+  box-shadow: 0 10px 0 #15803D, 0 0 28px rgba(34, 197, 94, 0.55);
+}
+
+.choice-card.is-wrong {
+  background: linear-gradient(180deg, #FFE4E6 0%, #FECDD3 100%);
+  border-color: #F43F5E;
+  box-shadow: 0 10px 0 #BE123C, 0 16px 24px rgba(244, 63, 94, 0.35);
+}
+
+.choice-badge {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 4px solid #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+}
+
+.choice-badge--ok {
+  background: #22C55E;
+}
+
+.choice-badge--no {
+  background: #F43F5E;
+}
+
+/* ==========================================================================
+   7. FINAL REWARD SCREEN & VISUAL CERTIFICATE
+   ========================================================================== */
+.scene--reward {
+  background: linear-gradient(180deg, #38BDF8 0%, #A7F3D0 50%, #FDE68A 100%);
+  justify-content: center;
+}
+
+.reward-layout {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.certificate-card {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(180deg, #FFFDF5 0%, #FEF3C7 100%);
+  border: 8px solid #FACC15;
+  border-radius: 38px;
+  padding: 20px 22px;
+  box-shadow: 0 12px 0 #D97706, 0 24px 42px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.certificate-ribbon {
+  background: linear-gradient(180deg, #4ADE80 0%, #16A34A 100%);
+  border: 4px solid #FFFFFF;
+  border-radius: 999px;
+  padding: 6px 26px;
+  color: #FFFFFF;
+  font-size: clamp(1.25rem, 3.5vw, 1.8rem);
+  font-weight: 900;
+  box-shadow: 0 6px 0 #14532D;
+}
+
+.certificate-cast {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.cert-friend {
+  width: clamp(54px, 11vw, 82px);
+  height: clamp(54px, 11vw, 82px);
+}
+
+.cert-lulu {
+  width: clamp(110px, 20vw, 150px);
+  height: clamp(120px, 22vw, 162px);
+}
+
+.certificate-score-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #FFFFFF;
+  border: 4px solid #FDE68A;
+  border-radius: 999px;
+  padding: 8px 24px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.certificate-stamps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cert-stamp {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 4px solid #FFFFFF;
+  background: #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+  opacity: 0.45;
+}
+
+.cert-stamp.is-earned {
+  opacity: 1;
+  background: linear-gradient(180deg, #FEF08A 0%, #FACC15 100%);
+  box-shadow: 0 4px 0 #B45309, 0 8px 14px rgba(0, 0, 0, 0.18);
+}
+
+.reward-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 680px) {
+  .map-board {
+    gap: 12px;
+  }
+
+  .map-node {
+    min-height: 132px;
+    border-radius: 26px;
+    border-width: 4px;
+    padding: 10px;
+  }
+
+  .trash-item-card {
+    width: 90px;
+    height: 90px;
+    border-radius: 22px;
+  }
+
+  .trash-item-card svg {
+    width: 64px;
+    height: 64px;
+  }
+
+  .recycle-items-tray {
+    min-height: 118px;
+    gap: 12px;
+    padding: 12px 14px;
+  }
+
+  .recycle-bins-row {
+    gap: 10px;
+    width: 100%;
+  }
+
+  .choices-row {
+    gap: 12px;
+  }
+
+  .choice-card {
+    min-height: 126px;
+    border-radius: 26px;
+    padding: 10px;
+  }
+}
