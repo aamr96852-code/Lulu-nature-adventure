@@ -1,0 +1,20 @@
+{
+  "name": "lulu-nature-adventure",
+  "version": "1.0.0",
+  "description": "Lulu's Adventures in Nature - Educational HTML5 & Android-ready game for children aged 5-6",
+  "main": "index.html",
+  "scripts": {
+    "cap:init": "npx cap add android",
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android"
+  },
+  "keywords": [
+    "educational-game",
+    "html5",
+    "capacitor",
+    "android",
+    "kids",
+    "arabic"
+  ],
+  "license": "MIT"
+}

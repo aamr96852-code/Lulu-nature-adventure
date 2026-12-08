@@ -1,0 +1,20 @@
+{
+  "name": "مغامرات لولو في عالم الطبيعة",
+  "short_name": "مغامرات لولو",
+  "description": "لعبة تعليمية تفاعلية للأطفال لتعلم حماية البيئة",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#38BDF8",
+  "theme_color": "#38BDF8",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "assets/icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
